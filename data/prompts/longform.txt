@@ -1,0 +1,15 @@
+
+        Task: Analyze the song '{title}' by '{artist}' to identify the emotional content conveyed through the song. You can look at lyrics, analyses, reviews, interviews, fan discussions, and more. Based on your analysis, provide a descriptive paragraph that accurately captures the song's emotional content. 
+
+        Output: Your output must be strictly in readable JSON format without any extra text: 
+        {
+          "paragraph": "enter paragraph here",
+          "reasons": "reasoning behind your paragraph"
+        }
+        
+        Requirements: 
+        For the 'paragraph' field, enter a few lines that accurately describe the emotional content of the song. In your paragraph, do not include repetitive information. Moreover, the total word count in your paragraph should be no more than 512.  
+        For the 'reasons' field, provide reasoning for your paragraph. 
+        If you don't know the answer to a question, don't share false information. Instead, you should enter 'None' for the 'paragraph' and 'reasons' field. 
+                
+        

@@ -1,0 +1,11 @@
+The LLM-MER-VA 23k data files in data/ (songs.csv, gpt_labels.csv, human_labels.csv, gpt_text.jsonl.gz, prompts/) are licensed under
+the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
+Full text: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+Copyright (c) 2026 Janita Aamir and Patrick J. Donnelly.
+
+Third-party material keeps its own terms:
+- human_labels.csv holds song-level means from AMG1608, DEAM, DEAP, Deezer and PMEmo. Cite those datasets and follow their
+  terms (DEAP is distributed under an end-user license agreement).
+- The per-word valence and arousal values in gpt_text.jsonl.gz are from Warriner, Kuperman & Brysbaert (2013), CC BY-NC-ND 3.0.
+- The GPT text was generated with OpenAI's API; OpenAI's terms apply.

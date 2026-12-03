@@ -1,0 +1,16 @@
+
+        Task: Analyze the song '{title}' by '{artist}' to identify the emotional content conveyed through the song. You can look at lyrics, analyses, reviews, interviews, fan discussions, and more. Based on your analysis, provide numeric valence and arousal estimates that accurately capture the song's emotional content. Provide an estimate based on a subjective interpretation without using specialized algorithms and music analysis tools.  
+
+        Output: Your output must be strictly in readable JSON format without any extra text: 
+        {
+          "valence": "estimate for valence",
+          "arousal": "estimate for arousal",
+          "reasons": ["reason for valence estimate", "reason for arousal estimate"]
+        }
+        
+        Requirements: 
+        For the 'valence' and 'arousal' field, enter the estimates on the scale of 0 to 1. 
+        For the 'reasons' field, provide reasoning for each estimate separately. The reason for the valence estimate should be at the first position in the array, and the reason for the arousal estimate should be at the second position in the array. 
+        If you don't know the answer to a question, don't share false information. Instead, you should enter 'None' for the 'valence', 'arousal', and 'reasons' field. 
+                
+        

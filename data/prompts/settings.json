@@ -1,0 +1,9 @@
+{
+ "model": "gpt-4o-mini-2024-07-18",
+ "system_prompt": "You have knowledge in music emotion. Your responses are short and to the point.",
+ "temperature": 1,
+ "max_tokens": 1024,
+ "api": "OpenAI Batch API, /v1/chat/completions",
+ "dates": "2026-12-02",
+ "user_prompt": "prompts/<method>.txt with {title} and {artist} replaced by songs.csv prompt_title, prompt_artist"
+}
