@@ -108,7 +108,9 @@ quadrants aren't comparable to the other labels. Standardize them within a datas
 
 ## Results
 
-All tables come from `python reproduce.py data`.
+All tables come from `python reproduce.py data`. To explore every song interactively, comparing the model's label with the
+human one, see the **GPT vs. human listeners** tab of the
+[Hot 100 Emotion Explorer](https://hot100-emotion.streamlit.app/?tab=GPT+vs.+human+listeners).
 
 ### Agreement with the human labels
 Pearson r between the GPT labels and the source dataset's labels.
