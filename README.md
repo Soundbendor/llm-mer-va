@@ -58,6 +58,7 @@ All files are in [`data/`](data/).
 
 Source IDs: AMG1608 row index in `AMG1608_meanannotations.csv` (0-based), DEAM `song_id`, DEAP `Online_id`, Deezer
 `dzr_sng_id`, PMEmo `musicId`. 27 PMEmo songs have no static annotation, so they have no human label.
+`prompt_variant` is `original`, `infer` (see below) or `corrected_title` (see [Changes](#changes)).
 
 ## The three methods
 
@@ -71,7 +72,7 @@ with the system prompt "You have knowledge in music emotion. Your responses are 
 | `5words` | five emotion words, with reasons | mean Warriner et al. (2013) norm of the five words, rescaled (x−1)/8 |
 | `longform` | a paragraph (at most 512 words), with reasons | mean Warriner norm of the paragraph's content words, rescaled (x−1)/8 |
 
-Every song has all three labels.
+Every song has all three labels, except three AMG1608 songs whose titles are unknown (see [Changes](#changes)).
 
 **Songs the model doesn't know.** The prompts tell the model to answer `None` when it doesn't know the song. Those
 requests were repeated, and 906 answers that stayed `None` (905 of them paragraphs, 804 for DEAM) were asked once more with
@@ -122,7 +123,7 @@ Pearson r between the GPT labels and the source dataset's labels.
 
 | Dataset | Direct val. | Direct aro. | Five words val. | Five words aro. | Long form val. | Long form aro. |
 |---|---|---|---|---|---|---|
-| AMG1608 | 0.633 | 0.709 | 0.561 | 0.518 | 0.582 | 0.493 |
+| AMG1608 | 0.637 | 0.711 | 0.566 | 0.520 | 0.586 | 0.491 |
 | DEAM | 0.104 | 0.287 | 0.141 | 0.258 | 0.123 | 0.259 |
 | DEAP | 0.659 | 0.668 | 0.545 | 0.594 | 0.555 | 0.538 |
 | Deezer | 0.436 | 0.321 | 0.382 | 0.276 | 0.399 | 0.261 |
@@ -147,7 +148,7 @@ quadrants mostly reflect that band.
 
 | Dataset | Direct | Five words | Long form |
 |---|---|---|---|
-| AMG1608 | 0.604 | 0.443 | 0.155 |
+| AMG1608 | 0.606 | 0.442 | 0.155 |
 | DEAM | 0.320 | 0.254 | 0.135 |
 | DEAP | 0.567 | 0.467 | 0.333 |
 | Deezer | 0.409 | 0.330 | 0.194 |
@@ -158,7 +159,7 @@ Pearson r between the three labelings of the same songs. Valence agrees well acr
 
 | Dataset | Words–paragraph val. | Words–paragraph aro. | Words–direct val. | Words–direct aro. | Paragraph–direct val. | Paragraph–direct aro. |
 |---|---|---|---|---|---|---|
-| AMG1608 | 0.827 | 0.650 | 0.804 | 0.688 | 0.826 | 0.659 |
+| AMG1608 | 0.827 | 0.652 | 0.805 | 0.688 | 0.828 | 0.658 |
 | DEAM | 0.735 | 0.604 | 0.738 | 0.614 | 0.753 | 0.610 |
 | DEAP | 0.832 | 0.745 | 0.863 | 0.779 | 0.859 | 0.725 |
 | Deezer | 0.791 | 0.585 | 0.797 | 0.619 | 0.798 | 0.566 |
@@ -204,6 +205,20 @@ the article's supplementary material.
 - **One sample per song and method,** at temperature 1: a re-run gives different answers.
 - **OpenAI's terms.** The labels and text were generated with OpenAI's API. OpenAI's terms don't allow using them to train
   models that compete with OpenAI's.
+
+## Changes
+
+**1.0.1 (2026-12-04): AMG1608 song names.** AMG1608's own song list breaks names that contain a comma, and 1.0.0 carried
+those errors into `songs.csv` and the prompts.
+- 32 titles were cut off at their first comma (for example `"Poor` for Warren Zevon's "Poor, Poor Pitiful Me"). Their
+  full titles are restored, and the songs were labeled again with the full title (`prompt_variant` `corrected_title`).
+- Three artist names contain a comma (Peter, Paul & Mary; 10,000 Maniacs; Lambert, Hendricks & Ross), and the rest of the
+  name overwrote the title. The artist is restored; the title is unknown, so `title` and the GPT labels are blank.
+- Stray quotation marks (6 songs) and AMG1608's doubled apostrophes (`Don''t`) are fixed in `artist` and `title`.
+  `prompt_artist` and `prompt_title` keep the strings the model was given.
+- `in_multiple_datasets` is recomputed from the fixed names: 4 more AMG1608 songs match Deezer songs.
+
+AMG1608's results change by at most 0.005; the other datasets are unchanged.
 
 ## License
 

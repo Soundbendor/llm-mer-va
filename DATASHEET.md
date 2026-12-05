@@ -16,10 +16,11 @@ Following Gebru et al., "Datasheets for Datasets" (2021).
   - Artist and title, plus Deezer and MSD identifiers.
   - Valence and arousal from each method, with the model's text.
   - No audio or personal data. The model's text occasionally quotes a line of lyrics.
-- **Missing values.** None among the GPT labels: every song has all three. 906 (905 paragraphs, 1 direct) come from a
+- **Missing values.** Three AMG1608 songs have no title and no GPT labels: their titles were lost in AMG1608's own song
+  list (see the README's Changes). Every other song has all three GPT labels. 906 (905 paragraphs, 1 direct) come from a
   variant prompt that asks for an educated inference instead of `None` (`prompt_variant` `infer`). 27 PMEmo songs have no
   static annotation in PMEmo, so they have no human label.
-- **Duplicates.** 292 artist–title pairs appear in more than one source dataset (586 rows, flagged `in_multiple_datasets`).
+- **Duplicates.** 296 artist–title pairs appear in more than one source dataset (594 rows, flagged `in_multiple_datasets`).
 - **Splits.** None, apart from Deezer's official train/validation/test split, carried in `deezer_split`.
 - **Errors and noise.** The labels are model outputs and may be wrong. The reasons can contain invented facts, including
   invented lyrics.
@@ -31,7 +32,8 @@ Following Gebru et al., "Datasheets for Datasets" (2021).
 - **Model and settings** (`prompts/settings.json`): `gpt-4o-mini-2024-07-18`, temperature 1, `max_tokens` 1024; system
   prompt "You have knowledge in music emotion. Your responses are short and to the point."
 - **Date.** December 2026. Answers of `None` were asked again with the same prompt; those still `None` were asked once with
-  the `_infer` variant prompts.
+  the `_infer` variant prompts. In 1.0.1 (2026-12-04), 32 AMG1608 songs whose titles AMG1608 had cut off at a comma
+  were labeled again with the full title (`prompt_variant` `corrected_title`).
 - **Relation to the paper.** The paper used GPT-3.5 (2024) with the same prompts. This release re-labels every song with
   `gpt-4o-mini` for better song coverage.
 - **Lexicon scoring.** Words are looked up in Warriner et al. (2013) (`V.Mean.Sum`, `A.Mean.Sum`), following the paper.
@@ -63,4 +65,4 @@ Following Gebru et al., "Datasheets for Datasets" (2021).
 
 ## Maintenance
 - Maintained by the Soundbendor Lab (Patrick J. Donnelly). Errata are recorded in the README.
-- Version 1.0.0.
+- Version 1.0.1.

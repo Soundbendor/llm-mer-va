@@ -3,4 +3,4 @@ from .load import load_songs, load_gpt_labels, load_human_labels, load_gpt_text,
 from .lexicon import Lexicon
 from .stats import pearson, quadrant_agreement, MIDPOINT
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"

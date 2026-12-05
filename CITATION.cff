@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this dataset, please cite the paper and the dataset."
 title: "LLM-MER-VA 23k: GPT-4o-mini valence and arousal labels for 22,968 songs"
 type: dataset
-version: 1.0.0
+version: 1.0.1
 authors:
   - family-names: Aamir
     given-names: Janita
